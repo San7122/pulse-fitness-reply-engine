@@ -1,0 +1,31 @@
+[project]
+name = "pulse-fitness-reply-engine"
+version = "1.0.0"
+description = "Deterministic multilingual reply + lead-capture engine (zero provider calls)"
+requires-python = ">=3.10"
+# Runtime is standard-library only: `python eval.py` needs no installs.
+dependencies = []
+
+[project.optional-dependencies]
+# Dev-only tooling; never required to run the engine or the eval.
+dev = ["ruff>=0.6"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "RUF"]
+ignore = [
+    # Trilingual templates intentionally use implicit string concatenation
+    # to keep each language's sentence readable across lines.
+    "ISC004",
+    # Devanagari digits/letters are the product's content, not typos for
+    # Latin look-alikes.
+    "RUF001", "RUF002", "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# The baseline is the provided original, kept byte-identical for a fair
+# before/after comparison; it is not held to this project's style rules.
+"baseline.py" = ["ALL"]
