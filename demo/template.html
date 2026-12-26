@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse Fitness Nepal — Reply Engine Demo</title>
+<style>
+  :root{
+    --bg:#f4f6f8; --surface:#ffffff; --ink:#17202a; --muted:#5b6b7a;
+    --accent:#0f766e; --accent-dark:#115e59; --accent-soft:#e6f4f1;
+    --customer:#0f766e; --bot:#eef2f5; --border:#d9e2e8;
+    --warn-bg:#fdf3e3; --warn-ink:#8a5a12; --radius:16px;
+    --shadow:0 10px 30px rgba(23,32,42,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",
+      "Noto Sans Devanagari",Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.5;
+  }
+  header{
+    background:var(--surface); border-bottom:1px solid var(--border);
+    padding:20px 24px;
+  }
+  .header-inner{max-width:1180px;margin:0 auto}
+  h1{font-size:1.45rem;margin:0 0 4px;letter-spacing:-.01em}
+  .subtitle{color:var(--muted);margin:0;max-width:72ch}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .badge{
+    font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;
+    background:var(--accent-soft);color:var(--accent-dark);
+    border:1px solid #c7e6df;
+  }
+  main{
+    max-width:1180px;margin:0 auto;padding:24px;
+    display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;
+    align-items:start;
+  }
+  .card{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius);box-shadow:var(--shadow);
+  }
+  .chat-card{display:flex;flex-direction:column;overflow:hidden}
+  .chat-head{
+    padding:14px 18px;border-bottom:1px solid var(--border);
+    display:flex;align-items:center;gap:12px;
+  }
+  .avatar{
+    width:40px;height:40px;border-radius:50%;flex:0 0 auto;
+    background:var(--accent);color:#fff;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .chat-head h2{font-size:1rem;margin:0}
+  .chat-head p{margin:0;color:var(--muted);font-size:.85rem}
+  .status-dot{
+    width:9px;height:9px;border-radius:50%;background:#22c55e;
+    display:inline-block;margin-right:6px;vertical-align:baseline;
+  }
+  #messages{
+    padding:18px;display:flex;flex-direction:column;gap:12px;
+    min-height:340px;max-height:56vh;overflow-y:auto;
+    scroll-behavior:smooth;
+  }
+  .row{display:flex;flex-direction:column;max-width:82%}
+  .row.customer{align-self:flex-end;align-items:flex-end}
+  .row.bot{align-self:flex-start;align-items:flex-start}
+  .bubble{
+    padding:10px 14px;border-radius:18px;white-space:pre-wrap;
+    overflow-wrap:anywhere;animation:rise .28s ease both;
+  }
+  .customer .bubble{background:var(--customer);color:#fff;border-bottom-right-radius:6px}
+  .bot .bubble{background:var(--bot);border-bottom-left-radius:6px}
+  .meta{font-size:.72rem;color:var(--muted);margin-top:4px;display:flex;gap:6px;flex-wrap:wrap}
+  .tag{
+    padding:1px 8px;border-radius:999px;background:var(--accent-soft);
+    color:var(--accent-dark);font-weight:600;
+  }
+  .tag.refused{background:var(--warn-bg);color:var(--warn-ink)}
+  .system-note{
+    align-self:center;max-width:92%;text-align:center;font-size:.85rem;
+    color:var(--muted);background:#fbfcfd;border:1px dashed var(--border);
+    border-radius:12px;padding:10px 14px;animation:rise .28s ease both;
+  }
+  .system-note code{
+    background:var(--bot);padding:1px 6px;border-radius:6px;
+    overflow-wrap:anywhere;
+  }
+  .typing{display:flex;gap:5px;padding:12px 14px;background:var(--bot);
+    border-radius:18px;border-bottom-left-radius:6px;animation:rise .2s ease both}
+  .typing span{
+    width:7px;height:7px;border-radius:50%;background:#93a5b3;
+    animation:blink 1.1s infinite ease-in-out;
+  }
+  .typing span:nth-child(2){animation-delay:.15s}
+  .typing span:nth-child(3){animation-delay:.3s}
+  @keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}
+    40%{opacity:1;transform:translateY(-3px)}}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}
+    to{opacity:1;transform:translateY(0)}}
+  .chips{
+    padding:12px 18px 4px;border-top:1px solid var(--border);
+  }
+  .chips p{margin:0 0 8px;font-size:.8rem;font-weight:600;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.05em}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    border:1px solid var(--border);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:7px 13px;font-size:.88rem;cursor:pointer;
+    transition:background .18s ease,border-color .18s ease,transform .18s ease;
+    font-family:inherit;text-align:left;
+  }
+  .chip:hover{background:var(--accent-soft);border-color:var(--accent);
+    transform:translateY(-1px)}
+  .chip:focus-visible,.send-btn:focus-visible,input:focus-visible{
+    outline:3px solid rgba(15,118,110,.35);outline-offset:2px;
+  }
+  form.composer{
+    display:flex;gap:10px;padding:14px 18px 18px;
+  }
+  form.composer input{
+    flex:1;min-width:0;border:1px solid var(--border);border-radius:999px;
+    padding:11px 16px;font-size:1rem;font-family:inherit;color:var(--ink);
+    transition:border-color .18s ease;
+  }
+  form.composer input:focus{border-color:var(--accent);outline:none;
+    box-shadow:0 0 0 3px rgba(15,118,110,.18)}
+  .send-btn{
+    border:0;border-radius:999px;background:var(--accent);color:#fff;
+    font-weight:700;padding:11px 22px;cursor:pointer;font-family:inherit;
+    transition:background .18s ease,transform .12s ease;
+  }
+  .send-btn:hover{background:var(--accent-dark)}
+  .send-btn:active{transform:scale(.96)}
+  aside{display:flex;flex-direction:column;gap:24px;min-width:0}
+  .panel{padding:18px}
+  .panel h2{font-size:1rem;margin:0 0 4px}
+  .panel .hint{color:var(--muted);font-size:.85rem;margin:0 0 14px}
+  .lead-field{
+    display:flex;justify-content:space-between;gap:12px;
+    padding:10px 12px;border:1px solid var(--border);border-radius:12px;
+    margin-bottom:10px;transition:background .4s ease,border-color .4s ease;
+  }
+  .lead-field .label{color:var(--muted);font-size:.85rem;font-weight:600}
+  .lead-field .value{font-weight:700;text-align:right;overflow-wrap:anywhere}
+  .lead-field.empty .value{color:var(--muted);font-weight:500}
+  .lead-field.flash{background:var(--accent-soft);border-color:var(--accent)}
+  .metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .metric{
+    border:1px solid var(--border);border-radius:12px;padding:12px;
+    text-align:center;
+  }
+  .metric .num{font-size:1.35rem;font-weight:800;color:var(--accent-dark)}
+  .metric .cap{font-size:.75rem;color:var(--muted);font-weight:600;
+    text-transform:uppercase;letter-spacing:.04em}
+  .panel p.small{font-size:.85rem;color:var(--muted);margin:12px 0 0}
+  footer{
+    max-width:1180px;margin:0 auto;padding:0 24px 28px;color:var(--muted);
+    font-size:.88rem;
+  }
+  footer code{background:var(--bot);padding:1px 6px;border-radius:6px;
+    overflow-wrap:anywhere}
+  /* Tablet */
+  @media (max-width:1024px){
+    main{grid-template-columns:minmax(0,1fr) 280px;gap:18px;padding:18px}
+    #messages{max-height:52vh}
+  }
+  /* Mobile: single column, panel below chat */
+  @media (max-width:720px){
+    header{padding:16px}
+    h1{font-size:1.2rem}
+    main{grid-template-columns:minmax(0,1fr);padding:14px;gap:14px}
+    aside{order:2}
+    #messages{min-height:300px;max-height:48vh;padding:14px}
+    .row{max-width:90%}
+    .metric-grid{grid-template-columns:1fr 1fr}
+    form.composer{padding:12px 14px 14px}
+    .send-btn{padding:11px 18px}
+    footer{padding:0 14px 22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .bubble,.system-note,.typing{animation:none}
+    #messages{scroll-behavior:auto}
+    .chip,.send-btn{transition:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <h1>Pulse Fitness Nepal — reply engine demo</h1>
+    <p class="subtitle">A deterministic customer-support bot that answers from a
+      knowledge base and captures leads in English, Nepali (Devanagari) and
+      romanized Nepali — with zero model-provider calls. Every reply below is a
+      real output of the submitted engine, embedded at generation time.</p>
+    <div class="badges" aria-label="Headline properties">
+      <span class="badge">0 provider calls / message</span>
+      <span class="badge">3 language modes</span>
+      <span class="badge">Grounded in kb/ only</span>
+      <span class="badge">Refuses instead of inventing</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="card chat-card" aria-label="Chat prototype">
+    <div class="chat-head">
+      <div class="avatar" aria-hidden="true">PF</div>
+      <div>
+        <h2>Pulse Fitness Nepal</h2>
+        <p><span class="status-dot" aria-hidden="true"></span>Deterministic engine · no API key</p>
+      </div>
+    </div>
+
+    <div id="messages" aria-live="polite" aria-label="Conversation"></div>
+
+    <div class="chips">
+      <p>Try an example</p>
+      <div class="chip-row" id="chips"></div>
+    </div>
+
+    <form class="composer" id="composer">
+      <label class="sr-only" for="input" style="position:absolute;left:-9999px">
+        Type a message</label>
+      <input id="input" type="text" autocomplete="off"
+             placeholder="Type a message, or tap an example above…">
+      <button class="send-btn" type="submit">Send</button>
+    </form>
+  </section>
+
+  <aside>
+    <section class="card panel" aria-label="Captured lead fields">
+      <h2>Captured lead</h2>
+      <p class="hint">Extracted deterministically from the customer's message —
+        validated, never guessed.</p>
+      <div class="lead-field empty" id="lead-name">
+        <span class="label">Name</span><span class="value">—</span>
+      </div>
+      <div class="lead-field empty" id="lead-phone">
+        <span class="label">Phone</span><span class="value">—</span>
+      </div>
+      <div class="lead-field empty" id="lead-branch">
+        <span class="label">Preferred branch</span><span class="value">—</span>
+      </div>
+      <p class="small">Provider calls this session:
+        <strong id="call-count">0</strong> · Tokens: <strong>0</strong></p>
+    </section>
+
+    <section class="card panel" aria-label="Evaluation metrics">
+      <h2>Eval metrics (60 messages)</h2>
+      <p class="hint">From <code>python eval.py</code>, corrected labels.
+        Baseline: 4.00 calls and 1,280.5 tokens per message.</p>
+      <div class="metric-grid">
+        <div class="metric"><div class="num">0.00</div>
+          <div class="cap">Calls / message</div></div>
+        <div class="metric"><div class="num">1.000</div>
+          <div class="cap">Lead precision &amp; recall</div></div>
+        <div class="metric"><div class="num">14/14</div>
+          <div class="cap">Correct refusals</div></div>
+        <div class="metric"><div class="num">60/60</div>
+          <div class="cap">Script match</div></div>
+      </div>
+      <p class="small">In-sample scores — see NOTES.md for honest caveats and
+        the held-out paraphrase tests.</p>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <p>This page is a presentation layer only. The core deliverable is the
+    library plus eval harness: run <code>python eval.py</code> for the full
+    measurement, or <code>python engine.py "sauna thamel ma cha ki chhaina?"</code>
+    for any message. Demo replies are regenerated from the real engine with
+    <code>python demo/generate_demo.py</code>.</p>
+</footer>
+
+<script>
+"use strict";
+/* Embedded by demo/generate_demo.py — exact engine outputs, not hand-written. */
+var EXAMPLES = __EXAMPLES_JSON__;
+
+var messagesEl = document.getElementById("messages");
+var chipsEl = document.getElementById("chips");
+var formEl = document.getElementById("composer");
+var inputEl = document.getElementById("input");
+var callCountEl = document.getElementById("call-count");
+var totalCalls = 0;
+
+function scrollToBottom() {
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+function addBubble(who, text, metaTags) {
+  var row = document.createElement("div");
+  row.className = "row " + who;
+  var bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.textContent = text;
+  row.appendChild(bubble);
+  if (metaTags && metaTags.length) {
+    var meta = document.createElement("div");
+    meta.className = "meta";
+    metaTags.forEach(function (tag) {
+      var span = document.createElement("span");
+      span.className = "tag" + (tag.refused ? " refused" : "");
+      span.textContent = tag.label;
+      meta.appendChild(span);
+    });
+    row.appendChild(meta);
+  }
+  messagesEl.appendChild(row);
+  scrollToBottom();
+  return row;
+}
+
+function addSystemNote(text, codeText) {
+  var note = document.createElement("div");
+  note.className = "system-note";
+  note.appendChild(document.createTextNode(text + " "));
+  if (codeText) {
+    var code = document.createElement("code");
+    code.textContent = codeText;
+    note.appendChild(code);
+  }
+  messagesEl.appendChild(note);
+  scrollToBottom();
+}
+
+function setLeadField(id, value) {
+  var el = document.getElementById(id);
+  var valueEl = el.querySelector(".value");
+  if (value) {
+    valueEl.textContent = value;
+    el.classList.remove("empty");
+    el.classList.add("flash");
+    window.setTimeout(function () { el.classList.remove("flash"); }, 900);
+  }
+}
+
+function updateLeadPanel(example) {
+  setLeadField("lead-name", example.lead_fields.name);
+  setLeadField("lead-phone", example.lead_fields.phone);
+  setLeadField("lead-branch", example.lead_fields.preferred_branch);
+  totalCalls += example.provider_calls;
+  callCountEl.textContent = String(totalCalls);
+}
+
+function showTyping() {
+  var row = document.createElement("div");
+  row.className = "row bot";
+  row.setAttribute("aria-hidden", "true");
+  var typing = document.createElement("div");
+  typing.className = "typing";
+  typing.innerHTML = "<span></span><span></span><span></span>";
+  row.appendChild(typing);
+  messagesEl.appendChild(row);
+  scrollToBottom();
+  return row;
+}
+
+function sendExample(example) {
+  addBubble("customer", example.message, null);
+  var typingRow = showTyping();
+  window.setTimeout(function () {
+    typingRow.remove();
+    var tags = [{ label: example.mode }];
+    if (example.refused) {
+      tags.push({ label: "Honest refusal — not in KB", refused: true });
+    }
+    tags.push({ label: example.provider_calls + " provider calls" });
+    addBubble("bot", example.reply, tags);
+    updateLeadPanel(example);
+  }, 650);
+}
+
+function normalise(text) {
+  return text.toLowerCase().replace(/[?.!,]/g, "").replace(/\s+/g, " ").trim();
+}
+
+function findExample(text) {
+  var needle = normalise(text);
+  for (var i = 0; i < EXAMPLES.length; i++) {
+    if (normalise(EXAMPLES[i].message) === needle) return EXAMPLES[i];
+  }
+  return null;
+}
+
+EXAMPLES.forEach(function (example) {
+  var chip = document.createElement("button");
+  chip.type = "button";
+  chip.className = "chip";
+  chip.textContent = example.message;
+  chip.addEventListener("click", function () { sendExample(example); });
+  chipsEl.appendChild(chip);
+});
+
+formEl.addEventListener("submit", function (event) {
+  event.preventDefault();
+  var text = inputEl.value.trim();
+  if (!text) return;
+  inputEl.value = "";
+  var example = findExample(text);
+  if (example) {
+    sendExample(example);
+  } else {
+    addBubble("customer", text, null);
+    addSystemNote(
+      "This static demo only replays embedded engine outputs, so it will not " +
+      "invent a reply. Run the real engine on your message:",
+      'python engine.py "' + text.replace(/"/g, "'") + '"'
+    );
+  }
+});
+
+addSystemNote(
+  "Tap an example below — pricing, sauna, parking, an honest refusal and " +
+  "lead capture, across all three language modes.", null);
+</script>
+</body>
+</html>
