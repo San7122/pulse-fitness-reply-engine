@@ -4,7 +4,7 @@ One command: `python eval.py` (stdlib only, no API key).
 
 Baseline ran in --mock mode (no API key available): its call and token counts are real for that pipeline; its reply quality is the mock placeholder, not a real model. Our engine makes zero provider calls.
 
-One-off indexing (outside per-message budget): 0.006s for 280 chunks; re-run whenever kb/ changes.
+One-off indexing (outside per-message budget): 0.007s for 280 chunks; re-run whenever kb/ changes.
 
 ## Per-language slice (ours, corrected labels)
 
@@ -52,7 +52,7 @@ One-off indexing (outside per-message budget): 0.006s for 280 chunks; re-run whe
 | Cost step: retrieval | $0.0000 total |
 | Cost step: shortening | $0.0000 total |
 | Cost step: translation | $0.0000 total |
-| Latency mean / p95 | 0.57 ms / 0.80 ms |
+| Latency mean / p95 | 0.58 ms / 0.90 ms |
 
 ### Baseline — mock mode
 
@@ -87,7 +87,7 @@ One-off indexing (outside per-message budget): 0.006s for 280 chunks; re-run whe
 | Cost step: reply_generation | $0.0281 total |
 | Cost step: shortening | $0.0024 total |
 | Cost step: translation | $0.0017 total |
-| Latency mean / p95 | 1.42 ms / 2.00 ms |
+| Latency mean / p95 | 1.20 ms / 2.00 ms |
 
 ## Original labels (for comparison)
 
@@ -126,7 +126,7 @@ One-off indexing (outside per-message budget): 0.006s for 280 chunks; re-run whe
 | Cost step: retrieval | $0.0000 total |
 | Cost step: shortening | $0.0000 total |
 | Cost step: translation | $0.0000 total |
-| Latency mean / p95 | 0.57 ms / 0.80 ms |
+| Latency mean / p95 | 0.58 ms / 0.90 ms |
 
 ### Baseline — mock, original labels
 
@@ -161,4 +161,4 @@ One-off indexing (outside per-message budget): 0.006s for 280 chunks; re-run whe
 | Cost step: reply_generation | $0.0281 total |
 | Cost step: shortening | $0.0024 total |
 | Cost step: translation | $0.0017 total |
-| Latency mean / p95 | 1.42 ms / 2.00 ms |
+| Latency mean / p95 | 1.20 ms / 2.00 ms |

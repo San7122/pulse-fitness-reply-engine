@@ -18,12 +18,8 @@ from .config import KB_DIR
 from .text import concepts
 
 
-class PlanPrices(TypedDict):
-    monthly: str
-    # keys "3m"/"6m"/"12m" are not valid identifiers, hence total=False below
-
-
 class Pricing(TypedDict, total=False):
+    """Membership prices parsed from kb/04 (see parse_pricing)."""
     plans: dict[str, dict[str, str]]
     surcharge: str
     registration: str
@@ -138,10 +134,19 @@ def parse_pricing() -> Pricing:
     surcharge = re.search(r"Jhamsikhel\*\* costs an extra \*\*NPR ([\d,]+)", text)
     reg = re.search(r"Registration fee\s*\|\s*([\d,]+)", text)
     student = re.search(r"Student\s*\|\s*(\d+%)", text)
-    return {"plans": plans,
-            "surcharge": surcharge.group(1) if surcharge else "500",
-            "registration": reg.group(1) if reg else "1,000",
-            "student_discount": student.group(1) if student else "15%"}
+    missing = [name for name, m in (("surcharge", surcharge),
+                                    ("registration", reg),
+                                    ("student_discount", student)) if not m]
+    missing += [plan for plan in ("Basic", "Plus", "Premium")
+                if plan not in plans]
+    if missing:
+        # Fail loudly: a KB edit that breaks parsing must never silently
+        # stale a price in a customer reply.
+        raise RuntimeError(
+            f"kb/04-membership-pricing.md: could not parse {missing}")
+    return {"plans": plans, "surcharge": surcharge.group(1),
+            "registration": reg.group(1),
+            "student_discount": student.group(1)}
 
 
 def parse_pt() -> PersonalTraining:
@@ -150,15 +155,17 @@ def parse_pt() -> PersonalTraining:
     single = re.search(r"Single session\s*\|\s*([\d,]+)", text)
     ten = re.search(r"10-session package\s*\|\s*([\d,]+)", text)
     twenty = re.search(r"20-session package\s*\|\s*([\d,]+)", text)
-    return {"single": single.group(1) if single else "1,200",
-            "ten": ten.group(1) if ten else "10,000",
-            "twenty": twenty.group(1) if twenty else "18,000"}
+    if not (single and ten and twenty):
+        raise RuntimeError(
+            "kb/11-personal-training.md: could not parse PT prices")
+    return {"single": single.group(1), "ten": ten.group(1),
+            "twenty": twenty.group(1)}
 
 
 def parse_amenity(facility: str) -> dict[str, str]:
     """Parse per-branch availability for one facility from kb/19."""
     text = _read("19-amenities.md")
-    m = re.search(rf"\|\s*{facility}\s*\|\s*([^|]+)\|\s*([^|]+)\|\s*([^|]+)\|", text)
+    m = re.search(rf"\|\s*{re.escape(facility)}\s*\|\s*([^|]+)\|\s*([^|]+)\|\s*([^|]+)\|", text)
     if not m:
         return {}
     return {"Thamel": m.group(1).strip(), "Baluwatar": m.group(2).strip(),

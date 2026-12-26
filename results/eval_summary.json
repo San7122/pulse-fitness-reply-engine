@@ -1,6 +1,6 @@
 {
   "index_build_one_off": {
-    "build_seconds": 0.006,
+    "build_seconds": 0.007,
     "chunks": 280,
     "rerun": "whenever kb/ changes"
   },
@@ -95,8 +95,8 @@
       "rate": 0.9365079365079365
     },
     "latency_s": {
-      "mean": 0.00057,
-      "p95": 0.0008
+      "mean": 0.000585,
+      "p95": 0.0009
     },
     "provider_calls": {
       "total": 0,
@@ -434,8 +434,8 @@
       "rate": 0.9414893617021277
     },
     "latency_s": {
-      "mean": 0.00057,
-      "p95": 0.0008
+      "mean": 0.000585,
+      "p95": 0.0009
     },
     "provider_calls": {
       "total": 0,
@@ -773,7 +773,7 @@
       "rate": 0.0
     },
     "latency_s": {
-      "mean": 0.0014166666666666668,
+      "mean": 0.0012000000000000001,
       "p95": 0.002
     },
     "provider_calls": {
@@ -1109,7 +1109,7 @@
       "rate": 0.0
     },
     "latency_s": {
-      "mean": 0.0014166666666666668,
+      "mean": 0.0012000000000000001,
       "p95": 0.002
     },
     "provider_calls": {

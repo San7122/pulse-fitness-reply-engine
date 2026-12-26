@@ -1,8 +1,10 @@
 """Trilingual reply composition for recognised intents.
 
-Templates are parameterised exclusively by facts parsed from the KB
-(:mod:`pulse_engine.kb`), so a price can never appear in a reply unless it
-exists in the knowledge base. Each intent returns the reply plus the KB
+Templates are parameterised by facts parsed from the KB
+(:mod:`pulse_engine.kb`) — plan prices, surcharge, discounts and PT rates
+flow from the KB tables at index time, so editing the KB changes the
+answers. A few stable constants (opening hours, add-on prices) are still
+hardcoded in templates; NOTES.md states this limit. Each intent returns the reply plus the KB
 documents that support it, which the eval harness audits for groundedness.
 Returning ``(None, [])`` means "no intent matched" and the pipeline falls
 through to extractive retrieval or refusal — never to improvisation.

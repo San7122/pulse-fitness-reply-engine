@@ -57,8 +57,6 @@ class Engine:
     def __init__(self):
         self.chunks = load_chunks()
         self.bm25 = BM25(self.chunks)
-        # Concepts that appear anywhere in the KB (for gap detection).
-        self.kb_concepts = self.bm25.vocab
 
     # -- intent renderers -------------------------------------------------
 
