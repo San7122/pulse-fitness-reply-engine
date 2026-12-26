@@ -1,0 +1,3 @@
+# No third-party dependencies: Python 3.10+ standard library only.
+# (baseline.py --mock also needs nothing; a real baseline run needs
+# openai or anthropic, as in the original requirements.)
