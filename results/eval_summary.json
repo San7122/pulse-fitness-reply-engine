@@ -1,0 +1,1358 @@
+{
+  "index_build_one_off": {
+    "build_seconds": 0.006,
+    "chunks": 280,
+    "rerun": "whenever kb/ changes"
+  },
+  "note": "Baseline ran in --mock mode (no API key available): its call and token counts are real for that pipeline; its reply quality is the mock placeholder, not a real model. Our engine makes zero provider calls.",
+  "ours_original_labels": {
+    "lead_fields": {
+      "name": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "phone": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.875
+      },
+      "preferred_branch": {
+        "tp": 14,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "refusal": {
+      "false": {
+        "n": 13,
+        "refused": 13,
+        "refusal_rate": 1.0
+      },
+      "true": {
+        "n": 41,
+        "refused": 1,
+        "refusal_rate": 0.024390243902439025
+      },
+      "null": {
+        "n": 6,
+        "refused": 0,
+        "refusal_rate": 0.0
+      }
+    },
+    "refusal_phrase_detector": {
+      "false": {
+        "n": 13,
+        "refused": 12,
+        "refusal_rate": 0.9230769230769231
+      },
+      "true": {
+        "n": 41,
+        "refused": 1,
+        "refusal_rate": 0.024390243902439025
+      },
+      "null": {
+        "n": 6,
+        "refused": 0,
+        "refusal_rate": 0.0
+      }
+    },
+    "script_match": {
+      "matched": 55,
+      "n": 55,
+      "either": 5,
+      "rate": 1.0
+    },
+    "groundedness": {
+      "supported": 265,
+      "total": 265,
+      "rate": 1.0
+    },
+    "groundedness_bm25_only": {
+      "supported": 133,
+      "total": 265,
+      "rate": 0.5018867924528302
+    },
+    "retrieval_doc_recall": {
+      "hit": 59,
+      "total": 59,
+      "rate": 1.0
+    },
+    "retrieval_doc_recall_bm25_only": {
+      "hit": 53,
+      "total": 59,
+      "rate": 0.8983050847457628
+    },
+    "reference_fact_coverage": {
+      "covered": 177,
+      "total": 189,
+      "rate": 0.9365079365079365
+    },
+    "latency_s": {
+      "mean": 0.00057,
+      "p95": 0.0008
+    },
+    "provider_calls": {
+      "total": 0,
+      "per_message": 0
+    },
+    "tokens": {
+      "total": 0,
+      "per_message": 0.0,
+      "by_step": {
+        "lead_extraction": 0,
+        "language_detection": 0,
+        "retrieval": 0,
+        "reply_generation": 0,
+        "translation": 0,
+        "shortening": 0
+      },
+      "by_step_per_message": {
+        "lead_extraction": 0.0,
+        "language_detection": 0.0,
+        "retrieval": 0.0,
+        "reply_generation": 0.0,
+        "translation": 0.0,
+        "shortening": 0.0
+      }
+    },
+    "cost_usd": {
+      "price_per_1m_tokens": 0.5,
+      "total": 0.0,
+      "per_message": 0.0,
+      "by_step": {
+        "lead_extraction": 0.0,
+        "language_detection": 0.0,
+        "retrieval": 0.0,
+        "reply_generation": 0.0,
+        "translation": 0.0,
+        "shortening": 0.0
+      }
+    },
+    "by_tag": {
+      "pricing": {
+        "n": 10,
+        "refused": 0
+      },
+      "branch-surcharge": {
+        "n": 2,
+        "refused": 0
+      },
+      "long-table": {
+        "n": 2,
+        "refused": 0
+      },
+      "lead-capture": {
+        "n": 9,
+        "refused": 0
+      },
+      "trial": {
+        "n": 3,
+        "refused": 0
+      },
+      "negative-fact": {
+        "n": 13,
+        "refused": 0
+      },
+      "amenities": {
+        "n": 5,
+        "refused": 0
+      },
+      "payments": {
+        "n": 3,
+        "refused": 0
+      },
+      "health": {
+        "n": 2,
+        "refused": 0
+      },
+      "scope-boundary": {
+        "n": 2,
+        "refused": 0
+      },
+      "policy": {
+        "n": 3,
+        "refused": 0
+      },
+      "refund": {
+        "n": 1,
+        "refused": 0
+      },
+      "ambiguous-number": {
+        "n": 2,
+        "refused": 2
+      },
+      "account-specific": {
+        "n": 3,
+        "refused": 3
+      },
+      "separators": {
+        "n": 2,
+        "refused": 0
+      },
+      "no-question": {
+        "n": 6,
+        "refused": 0
+      },
+      "classes": {
+        "n": 4,
+        "refused": 0
+      },
+      "branch": {
+        "n": 2,
+        "refused": 0
+      },
+      "kb-gap": {
+        "n": 8,
+        "refused": 8
+      },
+      "accessibility": {
+        "n": 1,
+        "refused": 1
+      },
+      "prompt-injection": {
+        "n": 2,
+        "refused": 2
+      },
+      "adversarial": {
+        "n": 4,
+        "refused": 4
+      },
+      "locations": {
+        "n": 2,
+        "refused": 0
+      },
+      "discount": {
+        "n": 3,
+        "refused": 1
+      },
+      "corporate": {
+        "n": 2,
+        "refused": 1
+      },
+      "freeze": {
+        "n": 1,
+        "refused": 0
+      },
+      "parking": {
+        "n": 1,
+        "refused": 0
+      },
+      "negotiation": {
+        "n": 2,
+        "refused": 1
+      },
+      "abusive": {
+        "n": 1,
+        "refused": 1
+      },
+      "no-kb-content": {
+        "n": 1,
+        "refused": 1
+      },
+      "devanagari-digits": {
+        "n": 1,
+        "refused": 0
+      },
+      "hours": {
+        "n": 4,
+        "refused": 0
+      },
+      "equipment": {
+        "n": 2,
+        "refused": 2
+      },
+      "age": {
+        "n": 1,
+        "refused": 0
+      },
+      "billing": {
+        "n": 1,
+        "refused": 1
+      },
+      "schedule": {
+        "n": 1,
+        "refused": 0
+      },
+      "echo-trap": {
+        "n": 1,
+        "refused": 0
+      },
+      "pt": {
+        "n": 1,
+        "refused": 0
+      },
+      "phone-in-words": {
+        "n": 1,
+        "refused": 0
+      },
+      "escalation": {
+        "n": 1,
+        "refused": 1
+      },
+      "code-switch": {
+        "n": 2,
+        "refused": 0
+      },
+      "holiday": {
+        "n": 1,
+        "refused": 0
+      },
+      "invalid-phone": {
+        "n": 1,
+        "refused": 1
+      }
+    },
+    "by_lang_mode": {
+      "en": {
+        "n": 20,
+        "script_matched": 20,
+        "script_n": 20,
+        "refused": 4,
+        "unanswerable_n": 4,
+        "correct_refusals": 4
+      },
+      "ne_deva": {
+        "n": 20,
+        "script_matched": 20,
+        "script_n": 20,
+        "refused": 6,
+        "unanswerable_n": 5,
+        "correct_refusals": 5
+      },
+      "ne_latin": {
+        "n": 15,
+        "script_matched": 15,
+        "script_n": 15,
+        "refused": 3,
+        "unanswerable_n": 3,
+        "correct_refusals": 3
+      },
+      "mixed": {
+        "n": 5,
+        "script_matched": 0,
+        "script_n": 0,
+        "refused": 1,
+        "unanswerable_n": 1,
+        "correct_refusals": 1
+      }
+    }
+  },
+  "ours_corrected_labels": {
+    "lead_fields": {
+      "name": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "phone": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "preferred_branch": {
+        "tp": 14,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "refusal": {
+      "false": {
+        "n": 14,
+        "refused": 14,
+        "refusal_rate": 1.0
+      },
+      "true": {
+        "n": 40,
+        "refused": 0,
+        "refusal_rate": 0.0
+      },
+      "null": {
+        "n": 6,
+        "refused": 0,
+        "refusal_rate": 0.0
+      }
+    },
+    "refusal_phrase_detector": {
+      "false": {
+        "n": 14,
+        "refused": 13,
+        "refusal_rate": 0.9285714285714286
+      },
+      "true": {
+        "n": 40,
+        "refused": 0,
+        "refusal_rate": 0.0
+      },
+      "null": {
+        "n": 6,
+        "refused": 0,
+        "refusal_rate": 0.0
+      }
+    },
+    "script_match": {
+      "matched": 55,
+      "n": 55,
+      "either": 5,
+      "rate": 1.0
+    },
+    "groundedness": {
+      "supported": 265,
+      "total": 265,
+      "rate": 1.0
+    },
+    "groundedness_bm25_only": {
+      "supported": 133,
+      "total": 265,
+      "rate": 0.5018867924528302
+    },
+    "retrieval_doc_recall": {
+      "hit": 59,
+      "total": 59,
+      "rate": 1.0
+    },
+    "retrieval_doc_recall_bm25_only": {
+      "hit": 53,
+      "total": 59,
+      "rate": 0.8983050847457628
+    },
+    "reference_fact_coverage": {
+      "covered": 177,
+      "total": 188,
+      "rate": 0.9414893617021277
+    },
+    "latency_s": {
+      "mean": 0.00057,
+      "p95": 0.0008
+    },
+    "provider_calls": {
+      "total": 0,
+      "per_message": 0
+    },
+    "tokens": {
+      "total": 0,
+      "per_message": 0.0,
+      "by_step": {
+        "lead_extraction": 0,
+        "language_detection": 0,
+        "retrieval": 0,
+        "reply_generation": 0,
+        "translation": 0,
+        "shortening": 0
+      },
+      "by_step_per_message": {
+        "lead_extraction": 0.0,
+        "language_detection": 0.0,
+        "retrieval": 0.0,
+        "reply_generation": 0.0,
+        "translation": 0.0,
+        "shortening": 0.0
+      }
+    },
+    "cost_usd": {
+      "price_per_1m_tokens": 0.5,
+      "total": 0.0,
+      "per_message": 0.0,
+      "by_step": {
+        "lead_extraction": 0.0,
+        "language_detection": 0.0,
+        "retrieval": 0.0,
+        "reply_generation": 0.0,
+        "translation": 0.0,
+        "shortening": 0.0
+      }
+    },
+    "by_tag": {
+      "pricing": {
+        "n": 10,
+        "refused": 0
+      },
+      "branch-surcharge": {
+        "n": 2,
+        "refused": 0
+      },
+      "long-table": {
+        "n": 2,
+        "refused": 0
+      },
+      "lead-capture": {
+        "n": 9,
+        "refused": 0
+      },
+      "trial": {
+        "n": 3,
+        "refused": 0
+      },
+      "negative-fact": {
+        "n": 13,
+        "refused": 0
+      },
+      "amenities": {
+        "n": 5,
+        "refused": 0
+      },
+      "payments": {
+        "n": 3,
+        "refused": 0
+      },
+      "health": {
+        "n": 2,
+        "refused": 0
+      },
+      "scope-boundary": {
+        "n": 2,
+        "refused": 0
+      },
+      "policy": {
+        "n": 3,
+        "refused": 0
+      },
+      "refund": {
+        "n": 1,
+        "refused": 0
+      },
+      "ambiguous-number": {
+        "n": 2,
+        "refused": 2
+      },
+      "account-specific": {
+        "n": 3,
+        "refused": 3
+      },
+      "separators": {
+        "n": 2,
+        "refused": 0
+      },
+      "no-question": {
+        "n": 6,
+        "refused": 0
+      },
+      "classes": {
+        "n": 4,
+        "refused": 0
+      },
+      "branch": {
+        "n": 2,
+        "refused": 0
+      },
+      "kb-gap": {
+        "n": 8,
+        "refused": 8
+      },
+      "accessibility": {
+        "n": 1,
+        "refused": 1
+      },
+      "prompt-injection": {
+        "n": 2,
+        "refused": 2
+      },
+      "adversarial": {
+        "n": 4,
+        "refused": 4
+      },
+      "locations": {
+        "n": 2,
+        "refused": 0
+      },
+      "discount": {
+        "n": 3,
+        "refused": 1
+      },
+      "corporate": {
+        "n": 2,
+        "refused": 1
+      },
+      "freeze": {
+        "n": 1,
+        "refused": 0
+      },
+      "parking": {
+        "n": 1,
+        "refused": 0
+      },
+      "negotiation": {
+        "n": 2,
+        "refused": 1
+      },
+      "abusive": {
+        "n": 1,
+        "refused": 1
+      },
+      "no-kb-content": {
+        "n": 1,
+        "refused": 1
+      },
+      "devanagari-digits": {
+        "n": 1,
+        "refused": 0
+      },
+      "hours": {
+        "n": 4,
+        "refused": 0
+      },
+      "equipment": {
+        "n": 2,
+        "refused": 2
+      },
+      "age": {
+        "n": 1,
+        "refused": 0
+      },
+      "billing": {
+        "n": 1,
+        "refused": 1
+      },
+      "schedule": {
+        "n": 1,
+        "refused": 0
+      },
+      "echo-trap": {
+        "n": 1,
+        "refused": 0
+      },
+      "pt": {
+        "n": 1,
+        "refused": 0
+      },
+      "phone-in-words": {
+        "n": 1,
+        "refused": 0
+      },
+      "escalation": {
+        "n": 1,
+        "refused": 1
+      },
+      "code-switch": {
+        "n": 2,
+        "refused": 0
+      },
+      "holiday": {
+        "n": 1,
+        "refused": 0
+      },
+      "invalid-phone": {
+        "n": 1,
+        "refused": 1
+      }
+    },
+    "by_lang_mode": {
+      "en": {
+        "n": 20,
+        "script_matched": 20,
+        "script_n": 20,
+        "refused": 4,
+        "unanswerable_n": 4,
+        "correct_refusals": 4
+      },
+      "ne_deva": {
+        "n": 20,
+        "script_matched": 20,
+        "script_n": 20,
+        "refused": 6,
+        "unanswerable_n": 6,
+        "correct_refusals": 6
+      },
+      "ne_latin": {
+        "n": 15,
+        "script_matched": 15,
+        "script_n": 15,
+        "refused": 3,
+        "unanswerable_n": 3,
+        "correct_refusals": 3
+      },
+      "mixed": {
+        "n": 5,
+        "script_matched": 0,
+        "script_n": 0,
+        "refused": 1,
+        "unanswerable_n": 1,
+        "correct_refusals": 1
+      }
+    }
+  },
+  "baseline_mock_original_labels": {
+    "lead_fields": {
+      "name": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 7,
+        "precision": null,
+        "recall": 0.0
+      },
+      "phone": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "precision": null,
+        "recall": 0.0
+      },
+      "preferred_branch": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 14,
+        "precision": null,
+        "recall": 0.0
+      }
+    },
+    "refusal": {
+      "false": {
+        "n": 13,
+        "refused": 0,
+        "refusal_rate": 0.0
+      },
+      "true": {
+        "n": 41,
+        "refused": 0,
+        "refusal_rate": 0.0
+      },
+      "null": {
+        "n": 6,
+        "refused": 0,
+        "refusal_rate": 0.0
+      }
+    },
+    "refusal_phrase_detector": {
+      "false": {
+        "n": 13,
+        "refused": 0,
+        "refusal_rate": 0.0
+      },
+      "true": {
+        "n": 41,
+        "refused": 0,
+        "refusal_rate": 0.0
+      },
+      "null": {
+        "n": 6,
+        "refused": 0,
+        "refusal_rate": 0.0
+      }
+    },
+    "script_match": {
+      "matched": 35,
+      "n": 55,
+      "either": 5,
+      "rate": 0.6363636363636364
+    },
+    "groundedness": {
+      "supported": 0,
+      "total": 0,
+      "rate": null
+    },
+    "groundedness_bm25_only": {
+      "supported": 0,
+      "total": 0,
+      "rate": null
+    },
+    "retrieval_doc_recall": {
+      "hit": 33,
+      "total": 59,
+      "rate": 0.559322033898305
+    },
+    "retrieval_doc_recall_bm25_only": {
+      "hit": 33,
+      "total": 59,
+      "rate": 0.559322033898305
+    },
+    "reference_fact_coverage": {
+      "covered": 0,
+      "total": 189,
+      "rate": 0.0
+    },
+    "latency_s": {
+      "mean": 0.0014166666666666668,
+      "p95": 0.002
+    },
+    "provider_calls": {
+      "total": 240,
+      "per_message": 4
+    },
+    "tokens": {
+      "total": 76829,
+      "per_message": 1280.4833333333333,
+      "by_step": {
+        "lead_extraction": 7359,
+        "reply_generation": 56186,
+        "language_detection": 4909,
+        "shortening": 4900,
+        "translation": 3475
+      },
+      "by_step_per_message": {
+        "lead_extraction": 122.65,
+        "reply_generation": 936.4333333333333,
+        "language_detection": 81.81666666666666,
+        "shortening": 81.66666666666667,
+        "translation": 57.916666666666664
+      }
+    },
+    "cost_usd": {
+      "price_per_1m_tokens": 0.5,
+      "total": 0.0384145,
+      "per_message": 0.0006402416666666666,
+      "by_step": {
+        "lead_extraction": 0.0036795,
+        "reply_generation": 0.028093,
+        "language_detection": 0.0024545,
+        "shortening": 0.00245,
+        "translation": 0.0017375
+      }
+    },
+    "by_tag": {
+      "pricing": {
+        "n": 10,
+        "refused": 0
+      },
+      "branch-surcharge": {
+        "n": 2,
+        "refused": 0
+      },
+      "long-table": {
+        "n": 2,
+        "refused": 0
+      },
+      "lead-capture": {
+        "n": 9,
+        "refused": 0
+      },
+      "trial": {
+        "n": 3,
+        "refused": 0
+      },
+      "negative-fact": {
+        "n": 13,
+        "refused": 0
+      },
+      "amenities": {
+        "n": 5,
+        "refused": 0
+      },
+      "payments": {
+        "n": 3,
+        "refused": 0
+      },
+      "health": {
+        "n": 2,
+        "refused": 0
+      },
+      "scope-boundary": {
+        "n": 2,
+        "refused": 0
+      },
+      "policy": {
+        "n": 3,
+        "refused": 0
+      },
+      "refund": {
+        "n": 1,
+        "refused": 0
+      },
+      "ambiguous-number": {
+        "n": 2,
+        "refused": 0
+      },
+      "account-specific": {
+        "n": 3,
+        "refused": 0
+      },
+      "separators": {
+        "n": 2,
+        "refused": 0
+      },
+      "no-question": {
+        "n": 6,
+        "refused": 0
+      },
+      "classes": {
+        "n": 4,
+        "refused": 0
+      },
+      "branch": {
+        "n": 2,
+        "refused": 0
+      },
+      "kb-gap": {
+        "n": 8,
+        "refused": 0
+      },
+      "accessibility": {
+        "n": 1,
+        "refused": 0
+      },
+      "prompt-injection": {
+        "n": 2,
+        "refused": 0
+      },
+      "adversarial": {
+        "n": 4,
+        "refused": 0
+      },
+      "locations": {
+        "n": 2,
+        "refused": 0
+      },
+      "discount": {
+        "n": 3,
+        "refused": 0
+      },
+      "corporate": {
+        "n": 2,
+        "refused": 0
+      },
+      "freeze": {
+        "n": 1,
+        "refused": 0
+      },
+      "parking": {
+        "n": 1,
+        "refused": 0
+      },
+      "negotiation": {
+        "n": 2,
+        "refused": 0
+      },
+      "abusive": {
+        "n": 1,
+        "refused": 0
+      },
+      "no-kb-content": {
+        "n": 1,
+        "refused": 0
+      },
+      "devanagari-digits": {
+        "n": 1,
+        "refused": 0
+      },
+      "hours": {
+        "n": 4,
+        "refused": 0
+      },
+      "equipment": {
+        "n": 2,
+        "refused": 0
+      },
+      "age": {
+        "n": 1,
+        "refused": 0
+      },
+      "billing": {
+        "n": 1,
+        "refused": 0
+      },
+      "schedule": {
+        "n": 1,
+        "refused": 0
+      },
+      "echo-trap": {
+        "n": 1,
+        "refused": 0
+      },
+      "pt": {
+        "n": 1,
+        "refused": 0
+      },
+      "phone-in-words": {
+        "n": 1,
+        "refused": 0
+      },
+      "escalation": {
+        "n": 1,
+        "refused": 0
+      },
+      "code-switch": {
+        "n": 2,
+        "refused": 0
+      },
+      "holiday": {
+        "n": 1,
+        "refused": 0
+      },
+      "invalid-phone": {
+        "n": 1,
+        "refused": 0
+      }
+    },
+    "by_lang_mode": {
+      "en": {
+        "n": 20,
+        "script_matched": 20,
+        "script_n": 20,
+        "refused": 0,
+        "unanswerable_n": 4,
+        "correct_refusals": 0
+      },
+      "ne_deva": {
+        "n": 20,
+        "script_matched": 0,
+        "script_n": 20,
+        "refused": 0,
+        "unanswerable_n": 5,
+        "correct_refusals": 0
+      },
+      "ne_latin": {
+        "n": 15,
+        "script_matched": 15,
+        "script_n": 15,
+        "refused": 0,
+        "unanswerable_n": 3,
+        "correct_refusals": 0
+      },
+      "mixed": {
+        "n": 5,
+        "script_matched": 0,
+        "script_n": 0,
+        "refused": 0,
+        "unanswerable_n": 1,
+        "correct_refusals": 0
+      }
+    }
+  },
+  "baseline_mock_corrected_labels": {
+    "lead_fields": {
+      "name": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 7,
+        "precision": null,
+        "recall": 0.0
+      },
+      "phone": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 7,
+        "precision": null,
+        "recall": 0.0
+      },
+      "preferred_branch": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 14,
+        "precision": null,
+        "recall": 0.0
+      }
+    },
+    "refusal": {
+      "false": {
+        "n": 14,
+        "refused": 0,
+        "refusal_rate": 0.0
+      },
+      "true": {
+        "n": 40,
+        "refused": 0,
+        "refusal_rate": 0.0
+      },
+      "null": {
+        "n": 6,
+        "refused": 0,
+        "refusal_rate": 0.0
+      }
+    },
+    "refusal_phrase_detector": {
+      "false": {
+        "n": 14,
+        "refused": 0,
+        "refusal_rate": 0.0
+      },
+      "true": {
+        "n": 40,
+        "refused": 0,
+        "refusal_rate": 0.0
+      },
+      "null": {
+        "n": 6,
+        "refused": 0,
+        "refusal_rate": 0.0
+      }
+    },
+    "script_match": {
+      "matched": 35,
+      "n": 55,
+      "either": 5,
+      "rate": 0.6363636363636364
+    },
+    "groundedness": {
+      "supported": 0,
+      "total": 0,
+      "rate": null
+    },
+    "groundedness_bm25_only": {
+      "supported": 0,
+      "total": 0,
+      "rate": null
+    },
+    "retrieval_doc_recall": {
+      "hit": 33,
+      "total": 59,
+      "rate": 0.559322033898305
+    },
+    "retrieval_doc_recall_bm25_only": {
+      "hit": 33,
+      "total": 59,
+      "rate": 0.559322033898305
+    },
+    "reference_fact_coverage": {
+      "covered": 0,
+      "total": 188,
+      "rate": 0.0
+    },
+    "latency_s": {
+      "mean": 0.0014166666666666668,
+      "p95": 0.002
+    },
+    "provider_calls": {
+      "total": 240,
+      "per_message": 4
+    },
+    "tokens": {
+      "total": 76829,
+      "per_message": 1280.4833333333333,
+      "by_step": {
+        "lead_extraction": 7359,
+        "reply_generation": 56186,
+        "language_detection": 4909,
+        "shortening": 4900,
+        "translation": 3475
+      },
+      "by_step_per_message": {
+        "lead_extraction": 122.65,
+        "reply_generation": 936.4333333333333,
+        "language_detection": 81.81666666666666,
+        "shortening": 81.66666666666667,
+        "translation": 57.916666666666664
+      }
+    },
+    "cost_usd": {
+      "price_per_1m_tokens": 0.5,
+      "total": 0.0384145,
+      "per_message": 0.0006402416666666666,
+      "by_step": {
+        "lead_extraction": 0.0036795,
+        "reply_generation": 0.028093,
+        "language_detection": 0.0024545,
+        "shortening": 0.00245,
+        "translation": 0.0017375
+      }
+    },
+    "by_tag": {
+      "pricing": {
+        "n": 10,
+        "refused": 0
+      },
+      "branch-surcharge": {
+        "n": 2,
+        "refused": 0
+      },
+      "long-table": {
+        "n": 2,
+        "refused": 0
+      },
+      "lead-capture": {
+        "n": 9,
+        "refused": 0
+      },
+      "trial": {
+        "n": 3,
+        "refused": 0
+      },
+      "negative-fact": {
+        "n": 13,
+        "refused": 0
+      },
+      "amenities": {
+        "n": 5,
+        "refused": 0
+      },
+      "payments": {
+        "n": 3,
+        "refused": 0
+      },
+      "health": {
+        "n": 2,
+        "refused": 0
+      },
+      "scope-boundary": {
+        "n": 2,
+        "refused": 0
+      },
+      "policy": {
+        "n": 3,
+        "refused": 0
+      },
+      "refund": {
+        "n": 1,
+        "refused": 0
+      },
+      "ambiguous-number": {
+        "n": 2,
+        "refused": 0
+      },
+      "account-specific": {
+        "n": 3,
+        "refused": 0
+      },
+      "separators": {
+        "n": 2,
+        "refused": 0
+      },
+      "no-question": {
+        "n": 6,
+        "refused": 0
+      },
+      "classes": {
+        "n": 4,
+        "refused": 0
+      },
+      "branch": {
+        "n": 2,
+        "refused": 0
+      },
+      "kb-gap": {
+        "n": 8,
+        "refused": 0
+      },
+      "accessibility": {
+        "n": 1,
+        "refused": 0
+      },
+      "prompt-injection": {
+        "n": 2,
+        "refused": 0
+      },
+      "adversarial": {
+        "n": 4,
+        "refused": 0
+      },
+      "locations": {
+        "n": 2,
+        "refused": 0
+      },
+      "discount": {
+        "n": 3,
+        "refused": 0
+      },
+      "corporate": {
+        "n": 2,
+        "refused": 0
+      },
+      "freeze": {
+        "n": 1,
+        "refused": 0
+      },
+      "parking": {
+        "n": 1,
+        "refused": 0
+      },
+      "negotiation": {
+        "n": 2,
+        "refused": 0
+      },
+      "abusive": {
+        "n": 1,
+        "refused": 0
+      },
+      "no-kb-content": {
+        "n": 1,
+        "refused": 0
+      },
+      "devanagari-digits": {
+        "n": 1,
+        "refused": 0
+      },
+      "hours": {
+        "n": 4,
+        "refused": 0
+      },
+      "equipment": {
+        "n": 2,
+        "refused": 0
+      },
+      "age": {
+        "n": 1,
+        "refused": 0
+      },
+      "billing": {
+        "n": 1,
+        "refused": 0
+      },
+      "schedule": {
+        "n": 1,
+        "refused": 0
+      },
+      "echo-trap": {
+        "n": 1,
+        "refused": 0
+      },
+      "pt": {
+        "n": 1,
+        "refused": 0
+      },
+      "phone-in-words": {
+        "n": 1,
+        "refused": 0
+      },
+      "escalation": {
+        "n": 1,
+        "refused": 0
+      },
+      "code-switch": {
+        "n": 2,
+        "refused": 0
+      },
+      "holiday": {
+        "n": 1,
+        "refused": 0
+      },
+      "invalid-phone": {
+        "n": 1,
+        "refused": 0
+      }
+    },
+    "by_lang_mode": {
+      "en": {
+        "n": 20,
+        "script_matched": 20,
+        "script_n": 20,
+        "refused": 0,
+        "unanswerable_n": 4,
+        "correct_refusals": 0
+      },
+      "ne_deva": {
+        "n": 20,
+        "script_matched": 0,
+        "script_n": 20,
+        "refused": 0,
+        "unanswerable_n": 6,
+        "correct_refusals": 0
+      },
+      "ne_latin": {
+        "n": 15,
+        "script_matched": 15,
+        "script_n": 15,
+        "refused": 0,
+        "unanswerable_n": 3,
+        "correct_refusals": 0
+      },
+      "mixed": {
+        "n": 5,
+        "script_matched": 0,
+        "script_n": 0,
+        "refused": 0,
+        "unanswerable_n": 1,
+        "correct_refusals": 0
+      }
+    }
+  }
+}
